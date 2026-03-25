@@ -1,0 +1,22 @@
+# OpenSearch Dashboards MCP Server Configuration
+server:
+  transport: stdio  # stdio | stream
+  host: 0.0.0.0
+  port: 8766
+
+dashboards:
+  url: https://localhost:5601
+  auth:
+    type: basic  # basic | token | cookie | none
+    username: admin
+    password: admin
+  verify_ssl: true
+
+tool_filters:
+  enabled_categories:
+    - core_tools
+  disabled_categories: []
+  enabled_tools: []
+  disabled_tools: []
+  settings:
+    allow_write: true
