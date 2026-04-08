@@ -68,6 +68,10 @@ class ScopeChecker:
         if not required:
             return True  # Unknown tools are allowed by default
 
+        # Wildcard scope in TOOL_SCOPES means always allowed
+        if required == '*':
+            return True
+
         # Resolve placeholders from arguments
         args = arguments or {}
         resolved = required.format_map({

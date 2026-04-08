@@ -7,16 +7,41 @@ server:
 dashboards:
   url: https://localhost:5601
   auth:
-    type: basic  # basic | token | cookie | none
+    type: basic  # basic | token | cookie | sigv4 | none
     username: admin
     password: admin
   verify_ssl: true
+  tenant: ""  # OpenSearch Security tenant/space binding
+
+# Direct OpenSearch connection (for PPL, DQL, field_caps)
+opensearch:
+  url: http://localhost:9200
+
+# AWS settings (for SigV4 auth with Amazon OpenSearch Service)
+aws:
+  region: ""
+  profile: ""
+
+# Safety guardrails
+safety:
+  readonly: true       # Block all writes unless --enable-write is passed
+  max_rows: 5000       # Row cap for query results
+  max_bytes: 5242880   # 5 MB response size cap
+  require_time_range: true  # Enforce time range on PPL queries
 
 tool_filters:
   enabled_categories:
     - core_tools
+    - query
+    - ergonomic
+    - links
   disabled_categories: []
   enabled_tools: []
   disabled_tools: []
-  settings:
-    allow_write: true
+
+# Scope-based permissions (optional)
+# scopes:
+#   - "ppl:query:logs-*"
+#   - "saved_objects:read:*"
+#   - "saved_objects:write:dashboard"
+#   - "links:generate"

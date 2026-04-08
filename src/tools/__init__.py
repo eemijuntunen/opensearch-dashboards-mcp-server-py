@@ -32,6 +32,22 @@ TOOL_CATEGORIES = {
         'CreateShortUrlTool',
         'ResolveShortUrlTool',
     ],
+    'query': [
+        'run_ppl',
+        'explain_ppl',
+        'run_dql',
+        'field_caps',
+    ],
+    'ergonomic': [
+        'search_saved_objects',
+        'get_saved_object_property',
+        'patch_saved_object',
+        'create_visualization_from_ppl',
+    ],
+    'links': [
+        'link_discover',
+        'link_dashboard',
+    ],
     'alerting': [
         'ListMonitorsTool',
         'CreateMonitorTool',
@@ -41,6 +57,8 @@ TOOL_CATEGORIES = {
         'ExecuteMonitorTool',
         'GetAlertsTool',
         'AcknowledgeAlertsTool',
+        'alerts_list',
+        'alerts_ack',
     ],
     'anomaly_detection': [
         'ListDetectorsTool',
@@ -57,6 +75,8 @@ TOOL_CATEGORIES = {
         'CreateNotebookTool',
         'GetNotebookTool',
         'DeleteNotebookTool',
+        'trace_find',
+        'add_annotation',
     ],
     'index_management': [
         'ListPoliciesTool',
@@ -90,4 +110,4 @@ TOOL_CATEGORIES = {
 }
 
 # Default enabled categories
-DEFAULT_ENABLED_CATEGORIES = ['core_tools']
+DEFAULT_ENABLED_CATEGORIES = ['core_tools', 'query', 'ergonomic', 'links']

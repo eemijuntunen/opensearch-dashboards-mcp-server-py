@@ -11,6 +11,10 @@ import yaml
 
 from tools import TOOL_CATEGORIES, DEFAULT_ENABLED_CATEGORIES
 from tools.core_tools import CORE_TOOLS
+from tools.query_tools import QUERY_TOOLS
+from tools.ergonomic_tools import ERGONOMIC_TOOLS
+from tools.link_tools import LINK_TOOLS
+from tools.observability_tools import OBSERVABILITY_TOOLS
 
 
 logger = logging.getLogger(__name__)
@@ -23,7 +27,10 @@ def build_registry() -> dict:
     """Build the full tool registry from all tool definitions."""
     registry = {}
     registry.update(CORE_TOOLS)
-    # Plugin tools will be added here as they're implemented
+    registry.update(QUERY_TOOLS)
+    registry.update(ERGONOMIC_TOOLS)
+    registry.update(LINK_TOOLS)
+    registry.update(OBSERVABILITY_TOOLS)
     return registry
 
 
@@ -60,6 +67,14 @@ def filter_tools(
     """
     # Start with defaults
     active_categories = set(DEFAULT_ENABLED_CATEGORIES)
+
+    # Add explicitly enabled categories
+    if enabled_categories:
+        active_categories.update(enabled_categories)
+
+    # Remove explicitly disabled categories
+    if disabled_categories:
+        active_categories -= set(disabled_categories)
 
     # Add auto-detected plugin categories
     if detected_plugin_categories:
